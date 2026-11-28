@@ -41,6 +41,40 @@ textarea{min-height:62px;resize:vertical}
 .seg button{padding:12px 6px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px}
 .seg button.sel{background:var(--g);color:#fff;border-color:var(--g)}
 .hide{display:none}.disc{font-size:12px;color:var(--mut);margin-top:12px}
+/* ---- card-by-card question flow (27 Nov 2026) ---- */
+.fl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 6px 18px rgba(11,61,36,.06);animation:flin .28s ease}
+@keyframes flin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.fl-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fl-top .ttl{font-size:12px;color:var(--mut);font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-top .x{border:0;background:#f2efe6;border-radius:999px;width:30px;height:30px;font-size:15px;color:#555}
+.fl-prog{height:6px;background:#efe9da;border-radius:99px;overflow:hidden;margin-bottom:4px}.fl-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold));border-radius:99px;transition:width .35s}
+.fl-step{font-size:11px;color:var(--mut);text-align:right;margin-bottom:12px}
+.fl-q{font-size:20px;font-weight:700;line-height:1.35;color:var(--g);font-family:'Noto Sans Devanagari','Nirmala UI','Inter',sans-serif}
+.fl-q small{display:block;font-size:13.5px;font-weight:500;color:var(--mut);margin-top:4px;line-height:1.4;font-family:'Inter','Segoe UI',sans-serif}
+.fl-help{font-size:13px;color:#5d5a50;background:#f7f3e8;border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.45}
+.fl-opts{display:grid;gap:9px;margin-top:14px}
+.fl-o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:transform .08s,background .15s,border-color .15s}
+.fl-o:active{transform:scale(.98)}
+.fl-o .ic{flex:none;width:38px;height:38px;border-radius:50%;background:#f4efe2;display:flex;align-items:center;justify-content:center;font-size:20px}
+.fl-o .lb{flex:1;font-size:16px;font-weight:600;line-height:1.3}.fl-o .lb small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}
+.fl-o .ck{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.fl-o.sel{border-color:var(--g);background:#eef5f0}.fl-o.sel .ic{background:var(--g)}.fl-o.sel .ck{background:var(--g);border-color:var(--g)}
+.fl-o.dis{opacity:.4}
+.fl-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fl-yn .fl-o{flex-direction:column;justify-content:center;text-align:center;padding:18px 10px}.fl-yn .fl-o .ic{width:48px;height:48px;font-size:26px}
+.fl-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.fl-chips .fl-o{width:auto;min-width:74px;justify-content:center;padding:14px 18px;font-size:18px}
+.fl-grp{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold);margin:14px 0 -4px;text-transform:uppercase}
+.fl-grp span{color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
+.fl-cnt{font-size:12.5px;color:var(--g);font-weight:700;margin-top:10px}
+.fl textarea,.fl input[type=text]{margin-top:14px;font-size:16px}
+.fl-nav{display:flex;gap:10px;margin-top:18px;align-items:center}
+.fl-nav .bk{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;padding:10px 4px}
+.fl-nav .nx{flex:1;padding:14px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:16px}
+.fl-nav .nx.gold{background:var(--gold)}.fl-nav .nx:disabled{opacity:.45}
+.fl-nav .sk{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;color:#555}
+.fl-done{text-align:center;padding:6px 0 2px}.fl-done .big{font-size:26px}
+.fl .chk{background:#f7f3e8;border-radius:12px;padding:12px;margin:10px 0 0}
 </style></head>
 <body>
 <header><img class="c" src="cia.jpg"><div><div class="t">दूसरी तिजोरी · The Second Vault</div><div class="s">Your answers stay private · आपके जवाब निजी रहेंगे</div></div><img class="p" src="pv.jpg"></header>
@@ -66,7 +100,7 @@ function renderLogin(msg){stopPoll();
   '<div id="f-reg"><label class="q">'+bi('Registration number (e.g. 7 or SV-007)|रजिस्ट्रेशन नंबर (जैसे 7 या SV-007)')+'</label><input id="reg" type="text" inputmode="numeric" autocomplete="off" placeholder="7">'+
   '<label class="q">'+bi('Last 4 digits of your registered mobile|रजिस्टर्ड मोबाइल के आख़िरी 4 अंक')+'</label><input id="last4" type="tel" inputmode="numeric" maxlength="4" placeholder="1234"></div>'+
   '<div id="f-guest" class="hide"><label class="q">'+bi('Your name|आपका नाम')+'</label><input id="gname" type="text"><label class="q">'+bi('Mobile number (WhatsApp)|मोबाइल नंबर (WhatsApp)')+'</label><input id="gmob" type="tel" inputmode="numeric" maxlength="10">'+
-  '<label class="q">Email</label><input id="gemail" type="email"><label class="q">'+bi('Business / profession|व्यवसाय / पेशा')+'</label><input id="gprof" type="text"></div>'+
+  '<label class="q">'+bi('Email (your Blueprint is sent here)|Email (आपका Blueprint इसी पर आएगा)')+'</label><input id="gemail" type="email"><label class="q">'+bi('Age group|उम्र')+'</label><select id="gage"><option value=""></option><option>Below 35</option><option>35 – 44</option><option>45 – 54</option><option>55 – 64</option><option>65 and above</option></select><label class="q">'+bi('Business / profession|व्यवसाय / पेशा')+'</label><input id="gprof" type="text"></div>'+
   '<label class="chk"><input type="checkbox" id="consent"><span>I agree that my answers will be used only to prepare my personal Second Vault Blueprint and for follow-up by P&amp;V WealthGrow, and not shared with anyone else.<br><span class="hi">मेरे जवाब सिर्फ़ मेरी personal Blueprint बनाने और P&amp;V WealthGrow के follow-up के लिए उपयोग होंगे, किसी और से साझा नहीं होंगे।</span></span></label>'+
   '<button class="btn" id="go">Start · शुरू करें</button><div class="err" id="err">'+esc(msg||'')+'</div></div>';
   var who='self';
@@ -75,27 +109,27 @@ function renderLogin(msg){stopPoll();
     $('f-reg').classList.toggle('hide',who==='guest');$('f-guest').classList.toggle('hide',who!=='guest');};});
   $('go').onclick=function(){var req={who:who,consent:$('consent').checked};
     if(!req.consent){$('err').textContent='Please tick the consent box. कृपया सहमति box tick करें।';return;}
-    if(who==='guest'){req.name=$('gname').value;req.mobile=$('gmob').value;req.email=$('gemail').value;req.profession=$('gprof').value;}
+    if(who==='guest'){req.name=$('gname').value;req.mobile=$('gmob').value;req.email=$('gemail').value;req.ageBand=$('gage').value;req.profession=$('gprof').value;}
     else{req.reg=$('reg').value;req.last4=$('last4').value;if(!req.reg.trim()){$('err').textContent='Please enter your registration number. रजिस्ट्रेशन नंबर लिखिए।';return;}}
     $('go').disabled=true;$('err').textContent='';
-    call('pCheckIn',req).then(function(r){$('go').disabled=false;TOKEN=r.token;try{localStorage.setItem('sv_token',TOKEN);}catch(e){}AUTO={};home();})
+    call('pCheckIn',req).then(function(r){$('go').disabled=false;TOKEN=r.token;try{localStorage.setItem('sv_token',TOKEN);}catch(e){}AUTO={};if(r.already){var b=document.createElement('div');b.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#0B3D24;color:#fff;border:2px solid #B8913A;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.innerHTML='<b>✓ You are already registered'+(r.reg?' (Reg No '+r.reg+')':'')+'. You are welcome! 🙏</b><br>आप पहले से registered हैं। आपका स्वागत है!';b.onclick=function(){b.remove();};document.body.appendChild(b);setTimeout(function(){b.remove();},9000);}home();})
       .catch(function(e){$('go').disabled=false;$('err').textContent=e.message;});};}
 
 function home(){VIEW='home';call('pState',TOKEN).then(function(s){STATE=s;renderHome();startPoll();})
   .catch(function(e){try{localStorage.removeItem('sv_token');}catch(x){}TOKEN=null;renderLogin(e.message);});}
-var TITLES={B0:'Dream Board|ड्रीम बोर्ड',G1:'Reality Check|रियलिटी चेक',G2:'Money Snapshot|मनी स्नैपशॉट',G3:'Legacy Check|लेगेसी चेक',B8:'30-Day Action|30-दिन का एक कदम'};
+var TITLES={A0:'Your quadrant|आपका quadrant',A1:'Hours a day|रोज़ के घंटे',A2:'Days a week|हफ़्ते के दिन',A3:'Monthly income|मासिक आय',A4:'Monthly expenses|मासिक खर्च',A5:'Your Second Vault|आपकी दूसरी तिजोरी',A6:'Where is your money?|आपका पैसा कहाँ है?',A7:'Your return|आपका return',A8:'The next generation|अगली पीढ़ी',B8:'One step in 30 days|30 दिन, एक कदम'};
 function renderHome(){var s=STATE,pending=s.open.filter(function(a){return s.done.indexOf(a)<0;});
   var h='<div class="card"><h2>Welcome, '+esc(s.name)+'</h2><p class="muted">New activities appear here when announced from the stage. Please keep this page open.<br>मंच से घोषणा होते ही नई activity यहीं खुलेगी। कृपया यह page खुला रखें।</p></div>';
   s.open.concat(s.done.filter(function(d){return s.open.indexOf(d)<0;})).forEach(function(a){var dn=s.done.indexOf(a)>=0;
     h+='<div class="card act" data-a="'+a+'"><div><h3>'+bi(TITLES[a])+'</h3><div class="muted">'+(dn?'Completed · tap to view':'Open now · tap to fill')+'</div></div><span class="badge '+(dn?'done':'open')+'">'+(dn?'✓':'Open')+'</span></div>';});
   if(!pending.length)h+='<div class="card wait"><div class="pulse"></div><b>The next activity will open soon…</b><div class="muted">अगली activity जल्द खुलेगी</div><button class="btn ghost" id="refresh">Refresh · ताज़ा करें</button></div>';
-  if(s.qOpen)h+='<div class="card"><h3>Ask the speakers a question|</h3><textarea id="qtext" maxlength="300" placeholder="Your question (name not shown) · आपका सवाल (नाम नहीं दिखेगा)"></textarea><button class="btn gold" id="ask">Send · भेजें</button><div class="err" id="qerr"></div></div>';
+  if(s.qOpen)h+='<div class="card"><h3>Ask the speakers a question · वक्ताओं से सवाल पूछें</h3><textarea id="qtext" maxlength="300" placeholder="Your question (name not shown) · आपका सवाल (नाम नहीं दिखेगा)"></textarea><button class="btn gold" id="ask">Send · भेजें</button><div class="err" id="qerr"></div></div>';
   h+='<p class="disc">Educational reflection tool, not investment advice. Figures are illustrations from your own ranges. · शैक्षिक tool, निवेश सलाह नहीं।</p>';
   $('app').innerHTML=h;
   Array.prototype.forEach.call(document.querySelectorAll('[data-a]'),function(el){el.onclick=function(){openActivity(el.getAttribute('data-a'));};});
   if($('refresh'))$('refresh').onclick=home;
   if($('ask'))$('ask').onclick=function(){$('ask').disabled=true;call('pAsk',TOKEN,$('qtext').value).then(function(){$('qtext').value='';$('qerr').style.color='var(--ok)';$('qerr').textContent='Sent. Thank you! भेज दिया, धन्यवाद!';$('ask').disabled=false;}).catch(function(e){$('qerr').textContent=e.message;$('ask').disabled=false;});};
-  if(pending.length===1&&!AUTO[pending[0]]){AUTO[pending[0]]=1;openActivity(pending[0]);}}   // one new activity: open it straight away
+  if(pending.length&&!AUTO[pending[0]]){AUTO[pending[0]]=1;openActivity(pending[0]);}}   // one new activity: open it straight away
 function startPoll(){stopPoll();POLL=setTimeout(function tick(){if(VIEW==='home'&&TOKEN){call('pState',TOKEN).then(function(s){var ch=JSON.stringify(s)!==JSON.stringify(STATE);STATE=s;
   var typing=document.activeElement&&document.activeElement.id==='qtext';if(ch&&VIEW==='home'&&!typing)renderHome();}).catch(function(){});}
   POLL=setTimeout(tick,9000+Math.random()*5000);},9000+Math.random()*5000);}
@@ -103,43 +137,119 @@ function stopPoll(){if(POLL)clearTimeout(POLL);POLL=null;}
 
 function openActivity(aid){VIEW='act';$('app').innerHTML='<div class="wait"><div class="pulse"></div>Opening…</div>';
   call('pGetActivity',TOKEN,aid).then(function(def){if(def.done&&def.result)renderResult(aid,def.result);else renderForm(def);}).catch(function(e){alert(e.message);home();});}
-function renderForm(def){var ans={};
-  var h='<div class="card"><h2>'+bi(def.title)+'</h2>'+(def.intro?'<p class="muted">'+bi(def.intro)+'</p>':'');
-  def.fields.forEach(function(f){var id='f_'+f.id;
-    if(f.type==='commit')return;
-    if(f.type==='check'){h+='<label class="chk"><input type="checkbox" id="'+id+'"><span>'+bi(f.label)+'</span></label>';return;}
-    h+='<label class="q">'+bi(f.label)+'</label>'+(f.help?'<div class="help">'+bi(f.help)+'</div>':'');
-    if(f.type==='choice')h+='<div class="opts">'+f.options.map(function(o){return '<label class="opt"><input type="radio" name="'+id+'" value="'+esc(o[0])+'"><span>'+bi(o[1])+'</span></label>';}).join('')+'</div>';
-    else if(f.type==='multi')h+='<div class="opts">'+f.options.map(function(o){return '<label class="opt"><input type="checkbox" name="'+id+'" value="'+esc(o[0])+'"><span>'+bi(o[1])+'</span></label>';}).join('')+'</div>';
-    else if(f.type==='select')h+='<select id="'+id+'"><option value="">Select · चुनें</option>'+f.options.map(function(o){return '<option value="'+o+'">'+o+'</option>';}).join('')+'</select>';
-    else h+='<textarea id="'+id+'" maxlength="'+(f.max||200)+'"></textarea>';});
-  var cm=def.fields.filter(function(f){return f.type==='commit';})[0];
-  h+='<button class="btn '+(cm?'gold':'')+'" id="sub">'+(cm?esc(cm.label.split('|')[0])+' · '+esc((cm.label.split('|')[1]||'')):'Submit · जमा करें')+'</button><button class="btn ghost" id="back">Back · वापस</button><div class="err" id="err"></div></div>';
-  $('app').innerHTML=h;window.scrollTo(0,0);
-  Array.prototype.forEach.call(document.querySelectorAll('.opt input'),function(r){r.onchange=function(){Array.prototype.forEach.call(document.querySelectorAll('input[name="'+r.name+'"]'),function(x){x.parentNode.classList.toggle('sel',x.checked);});};});
-  $('back').onclick=home;
-  $('sub').onclick=function(){
-    def.fields.forEach(function(f){var id='f_'+f.id;
-      if(f.type==='check')ans[f.id]=$(id).checked;else if(f.type==='commit')ans[f.id]=true;
-      else if(f.type==='choice'){var c=document.querySelector('input[name="'+id+'"]:checked');if(c)ans[f.id]=c.value;}
-      else if(f.type==='multi'){ans[f.id]=Array.prototype.map.call(document.querySelectorAll('input[name="'+id+'"]:checked'),function(x){return x.value;});}
-      else{var v=$(id).value.trim();if(v!=='')ans[f.id]=v;else delete ans[f.id];}});
-    $('sub').disabled=true;$('err').textContent='';
-    call('pSubmit',TOKEN,def.id,ans).then(function(r){renderResult(def.id,r);}).catch(function(e){$('sub').disabled=false;$('err').textContent=e.message;});};}
+// ---------------- QUESTION FLOW: one question per screen (27 Nov 2026) ----------------
+function flBi(s, tag) { var p = String(s == null ? '' : s).split('|'), a = p[1] ? p[1] : p[0], b = p[1] ? p[0] : ''; return esc(a) + (b ? '<' + (tag || 'small') + '>' + esc(b) + '</' + (tag || 'small') + '>' : ''); }
+function flWhen(f, ans) {
+  if (!f.when) return true;
+  var v = ans[f.when.f];
+  if (f.when.filled) return v !== undefined && v !== null && String(v).trim() !== '';
+  if (v === undefined || v === null || v === '') return true;
+  return f.when.not.indexOf(String(v)) < 0;
+}
+function renderForm(def) {
+  var ans = {}, pre = def.prefill || {}, i = 0, ONEQ = def.fields.length === 1 && def.fields[0].type === 'choice';
+  Object.keys(pre).forEach(function (k) { if (pre[k]) ans[k] = pre[k]; });
+  var commit = def.fields.filter(function (f) { return f.type === 'commit'; })[0];
+  var steps = function () { return def.fields.filter(function (f) { return f.type !== 'commit' && f.type !== 'check' && flWhen(f, ans); }); };
+  var checks = function () { return def.fields.filter(function (f) { return f.type === 'check' && flWhen(f, ans); }); };
+  function head(n, tot) {
+    return '<div class="fl-top"><span class="ttl">' + flBi(def.title, 'span').replace('<span>', ' · <span>') + '</span><button class="x" id="flx" title="Back to home">✕</button></div>' +
+      '<div class="fl-prog"><i style="width:' + Math.round(n / tot * 100) + '%"></i></div><div class="fl-step">' + Math.min(n, tot) + ' / ' + tot + '</div>';
+  }
+  function go(n) { i = Math.max(0, n); draw(); window.scrollTo(0, 0); }
+  function draw() {
+    var S = steps(), tot = S.length + (ONEQ ? 0 : 1);
+    if (i >= S.length) return final(S.length + 1, tot);
+    var f = S[i], v = ans[f.id], h = '<div class="fl">' + head(i + 1, tot) + '<div class="fl-q">' + flBi(f.label) + '</div>' + (f.help ? '<div class="fl-help">' + flBi(f.help, 'div') + '</div>' : '');
+    var opts = (f.options || []).map(function (o) { return Array.isArray(o) ? o : [o, String(o)]; });
+    var short = opts.length && opts.every(function (o) { return String(o[1]).split('|')[0].length <= 9 && !o[2]; });
+    if (f.type === 'yesno') {
+      h += '<div class="fl-yn">' + [['yes', '👍', 'Yes|हाँ'], ['no', '👎', 'No|नहीं']].map(function (o) { var on = (v === true || v === 'yes') ? o[0] === 'yes' : (v === false || v === 'no') ? o[0] === 'no' : false;
+        return '<button class="fl-o' + (on ? ' sel' : '') + '" data-v="' + o[0] + '"><span class="ic">' + o[1] + '</span><span class="lb">' + flBi(o[2]) + '</span></button>'; }).join('') + '</div>';
+    } else if (f.type === 'multi') {
+      var sel = Array.isArray(v) ? v : [], last = null;
+      h += '<div class="fl-opts">' + opts.map(function (o) {
+        var on = sel.indexOf(String(o[0])) >= 0, dis = !on && f.max && sel.length >= f.max, g = '';
+        if (f.groups && o[3] && o[3] !== last) { last = o[3]; var gl = String(f.groups[o[3]] || o[3]).split('|'); g = '<div class="fl-grp">' + esc(gl[1] || gl[0]) + (gl[1] ? ' <span>· ' + esc(gl[0]) + '</span>' : '') + '</div>'; }
+        return g + '<button class="fl-o' + (on ? ' sel' : '') + (dis ? ' dis' : '') + '" data-m="' + esc(o[0]) + '">' + (o[2] ? '<span class="ic">' + o[2] + '</span>' : '') + '<span class="lb">' + flBi(o[1]) + '</span><span class="ck">' + (on ? '✓' : '') + '</span></button>';
+      }).join('') + '</div><div class="fl-cnt">' + (f.max ? sel.length + ' / ' + f.max + ' चुने · selected' : sel.length + ' चुने · selected') + '</div>';
+    } else if (f.type === 'choice' || f.type === 'band' || f.type === 'select') {
+      h += '<div class="' + (short ? 'fl-chips' : 'fl-opts') + '">' + opts.map(function (o) {
+        var on = v !== undefined && String(v) === String(o[0]);
+        return '<button class="fl-o' + (on ? ' sel' : '') + '" data-v="' + esc(o[0]) + '">' + (o[2] ? '<span class="ic">' + o[2] + '</span>' : '') + '<span class="lb">' + flBi(o[1]) + '</span></button>';
+      }).join('') + '</div>';
+    } else if (f.type === 'number' || f.type === 'money') {
+      h += '<input type="text" id="flin" inputmode="numeric" autocomplete="off" value="' + esc(v == null ? '' : v) + '">';
+    } else {
+      h += '<textarea id="flin" maxlength="' + (f.max || 200) + '"' + (f.num ? ' inputmode="text"' : '') + '>' + esc(v || '') + '</textarea>';
+    }
+    var needNext = f.type === 'multi' || f.type === 'text' || f.type === 'number' || f.type === 'money' || (v !== undefined && v !== '');
+    h += '<div class="fl-nav">' + (i > 0 ? '<button class="bk" id="flb">← पीछे</button>' : '') +
+      (f.optional && !needNext ? '<button class="sk" id="fls">छोड़ें · Skip</button>' : '') +
+      (needNext ? '<button class="nx" id="fln">आगे · Next →</button>' : '') + '</div><div class="err" id="err"></div></div>';
+    $('app').innerHTML = h;
+    var nextOk = function () { var x = ans[f.id]; return !f.required || (Array.isArray(x) ? x.length : (x !== undefined && x !== '')); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) {
+      b.onclick = function () {
+        var val = b.getAttribute('data-v');
+        ans[f.id] = f.type === 'yesno' ? val : val;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (x) { x.classList.toggle('sel', x === b); });
+        setTimeout(function () { go(i + 1); }, 230);
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-m'), cur = Array.isArray(ans[f.id]) ? ans[f.id].slice() : [], at = cur.indexOf(k);
+        if (at >= 0) cur.splice(at, 1); else if (!f.max || cur.length < f.max) cur.push(k); else return;
+        ans[f.id] = cur; draw();
+      };
+    });
+    if ($('flin')) $('flin').oninput = function () { var t = $('flin').value; if (t.trim() === '') delete ans[f.id]; else ans[f.id] = t; };
+    if ($('fln')) $('fln').onclick = function () { if (f.type !== 'multi' && $('flin')) { var t = $('flin').value.trim(); if (t === '') delete ans[f.id]; else ans[f.id] = t; }
+      if (!nextOk()) { $('err').textContent = 'कृपया जवाब चुनिए · Please answer'; return; } go(i + 1); };
+    if ($('fls')) $('fls').onclick = function () { delete ans[f.id]; go(i + 1); };
+    if ($('flb')) $('flb').onclick = function () { go(i - 1); };
+    $('flx').onclick = home;
+  }
+  function final(n, tot) {
+    var C = checks(), ONE = !C.length && !commit && def.fields.length === 1, h = '<div class="fl">' + head(n, tot) + '<div class="fl-done"><div class="big">🎉</div><div class="fl-q">बस, हो गया!<small>All done. One tap to send.</small></div></div>' +
+      C.map(function (f) { return '<label class="chk"><input type="checkbox" id="c_' + f.id + '"' + (ans[f.id] ? ' checked' : '') + '><span>' + flBi(f.label, 'div') + '</span></label>'; }).join('') +
+      '<div class="fl-nav"><button class="bk" id="flb">← पीछे</button><button class="nx' + (commit ? ' gold' : '') + '" id="sub">' + (commit ? flBi(commit.label).replace('<small>', ' · <small>') : 'भेजें · Submit') + '</button></div><div class="err" id="err"></div></div>';
+    $('app').innerHTML = h;
+    $('flx').onclick = home;
+    $('flb').onclick = function () { go(steps().length - 1); };
+    function send() {
+      C.forEach(function (f) { ans[f.id] = $('c_' + f.id).checked; });
+      if (commit) ans[commit.id] = true;
+      var sendA = {}; Object.keys(ans).forEach(function (k) { var f = def.fields.filter(function (x) { return x.id === k; })[0]; if (!f || f.type === 'check' || f.type === 'commit' || flWhen(f, ans)) sendA[k] = ans[k]; });
+      if ($('sub')) { $('sub').disabled = true; $('err').textContent = ''; }
+      call('pSubmit', TOKEN, def.id, sendA).then(function (r) { renderResult(def.id, r, true); })
+        .catch(function (e) { if ($('sub')) { $('sub').disabled = false; $('err').textContent = e.message; } else { alert(e.message); go(0); } });
+    }
+    $('sub').onclick = send;
+    if (ONE) { $('app').innerHTML = '<div class="wait"><div class="pulse"></div>भेज रहे हैं · Sending…</div>'; send(); }
+  }
+  draw();
+}
 
-var LAYER={protect:'Protect',separate:'Separate',grow:'Grow',structure:'Structure',transfer:'Transfer'};
-function renderResult(aid,r){VIEW='act';var h='<div class="card"><h2>'+bi(TITLES[aid])+' ✓</h2>';
-  if(aid==='B0')h+='<p>Your Dream Board is saved ('+r.dreams+' of 3 dreams). It returns to the big screen later tonight, without names.</p><p class="muted">आपका Dream Board सुरक्षित है। आज रात यह बिना नाम के बड़ी screen पर लौटेगा।</p>';
-  else if(aid==='G1'){h+=(r.selfB&&r.dependent?'<p>You see yourself as <b>B</b>, yet your business needs you for its revenue. That is the <b>S</b> quadrant, and you are in good company.</p><p class="muted">आप खुद को B मानते हैं, पर revenue के लिए business को आपकी ज़रूरत है। यह S quadrant है।</p>':'<p>Your answers are recorded. The hall’s picture appears on the screen.</p><p class="muted">आपके जवाब दर्ज हो गए। पूरे hall की तस्वीर screen पर आएगी।</p>')+
-    '<p class="muted" style="margin-top:10px">At this pace, 35 working years ≈ '+Math.round(r.hoursLife).toLocaleString('en-IN')+' hours.</p>';}
-  else if(aid==='G2'){h+='<p>Money that arrives without you, as a share of your income (approx.)</p><div class="big">'+pct(r.passivePct)+'</div>'+
-    '<div class="res"><span>Share of household expenses it covers · खर्च का कितना हिस्सा</span><b>'+pct(r.coverage)+'</b></div>'+
-    '<div class="res"><span>Your “Freedom Number” today ('+r.multiple+'× yearly expenses)</span><b>'+inr(r.freedomToday)+'</b></div>'+
-    '<div class="res"><span>Passive income still needed to reach your “Enough”</span><b>'+(r.enoughGap?inr(r.enoughGap)+'/month':'Reached ✓')+'</b></div>'+
-    '<div class="res"><span>Net worth in business / real estate · हिस्सा</span><b>'+esc(r.concLabel)+'</b></div>'+
-    '<p class="muted" style="margin-top:10px">Estimates from the ranges you chose. Your full roadmap reaches you within 48 hours.<br>आपकी चुनी range से अनुमान। पूरा roadmap 48 घंटे में आपके पास होगा।</p>';}
-  else if(aid==='G3'){h+='<p>'+r.have+' of 5 layers are in place today.</p>'+(r.missing.length?'<p><b>Still empty:</b> '+r.missing.map(function(k){return LAYER[k];}).join(', ')+'.</p>':'<p>All five in place. Excellent.</p>')+'<p class="muted">आज 5 में से '+r.have+' layers in place हैं।</p>';}
-  else if(aid==='B8')h+='<div class="big">Thank you.</div><p>Your 30-day step is recorded. Your personal Second Vault Blueprint reaches you on WhatsApp and email within 48 hours.</p><p class="muted">आपकी personal Blueprint 48 घंटे में WhatsApp और email पर आएगी।</p>';
-  h+='<button class="btn" id="home">Continue · आगे बढ़ें</button></div>';$('app').innerHTML=h;window.scrollTo(0,0);$('home').onclick=home;}
+var MIX={fd:'FD / PF / insurance',land:'ज़मीन / property · Land',gold:'सोना · Gold',equity:'Shares / mutual funds',spread:'बराबर बँटा हुआ · Evenly spread'};
+function yrs(x){return x<1?Math.round(x*12)+' महीने · months':(Math.round(x*10)/10)+' साल · years';}
+function renderResult(aid,r,fresh){VIEW='act';var h='<div class="card"><h2>'+bi(TITLES[aid])+' ✓</h2>',hold=false;
+  if(aid==='A0'&&r.quad){var QD={e:['E · Employee','आपकी कमाई आपकी नौकरी से आती है।'],s:['S · Self-employed','Business आपकी मौजूदगी माँगता है: आप रुकें, तो कमाई रुके।'],b:['B · Business owner','आपका system आपके बिना चलता है। बहुत कम लोग यहाँ तक पहुँचते हैं।'],i:['I · Investor','आपका पैसा आपके लिए काम करता है।']}[r.quad]||['',''];
+    h+='<div class="big">'+esc(QD[0])+'</div><p>'+esc(QD[1])+'</p><p class="muted">दूसरी तिजोरी का मकसद: धीरे-धीरे I वाले खाने को बड़ा करना। · The Second Vault grows your I box.</p>';}
+  else if(aid==='A2'&&r.week)h+='<p class="muted">आपका काम का हफ़्ता · Your working week</p><div class="big">'+r.week+' घंटे · hours</div>';
+  else if(aid==='A3'&&r.perHour){hold=true;h+='<p class="muted">आपके एक घंटे की कीमत · The value of one hour of your time</p><div class="big">≈ '+inr(r.perHour)+'</div><p class="muted">सिर्फ़ आपको दिख रहा है · Only you can see this.</p>';}
+  else if(aid==='A4'&&r.save!=null)h+='<p class="muted">आप अपनी आय का इतना हिस्सा बचाते हैं · You keep this share of your income</p><div class="big">'+pct(Math.max(0,r.save))+'</div>';
+  else if(aid==='A5'&&r.years!=null){hold=true;h+='<p class="muted">काम रुक जाए तो आपकी दूसरी तिजोरी घर कितने समय चला सकती है · If work stopped, your Second Vault runs the home for</p><div class="big">'+yrs(r.years)+'</div>';}
+  else if(aid==='A6')h+='<p>'+esc(MIX[r.mix]||'')+'</p><p class="muted">पूरे hall की तस्वीर बड़ी screen पर · The hall’s picture is on the big screen.</p>';
+  else if(aid==='A7'){if(r.retUnknown)h+='<p><b>ईमानदार जवाब।</b> ज़्यादातर लोगों को अपना असली return पता नहीं होता। यही आज का पहला काम है।</p><p class="muted">An honest answer. Knowing your real return is step one.</p>';
+    else if(r.yearly){hold=true;h+='<p class="muted">आपके बिना हर साल आपका पैसा कमाता है (लगभग) · Your money earns without you, per year (approx.)</p><div class="big">'+inr(r.yearly)+'</div>'+(r.cover!=null?'<div class="res"><span>घर के खर्च का हिस्सा · Share of household expenses</span><b>'+pct(Math.min(1,r.cover))+'</b></div>':'');}}
+  else if(aid==='A8')h+='<p class="muted">दर्ज हो गया · Recorded. पूरे hall का जवाब बड़ी screen पर।</p>';
+  else if(aid==='B8')h+='<div class="big">Thank you · धन्यवाद</div><p>Your 30-day step is recorded. Your personal Second Vault Blueprint reaches you on WhatsApp and email within 48 hours.</p><p class="muted">आपका कदम दर्ज हो गया। आपकी personal Blueprint 48 घंटे में WhatsApp और email पर आएगी।</p>';
+  else h+='<p class="muted">दर्ज हो गया · Recorded ✓</p>';
+  if(aid==='B8'||!fresh){h+='<button class="btn" id="home">Continue · आगे बढ़ें</button></div>';$('app').innerHTML=h;window.scrollTo(0,0);$('home').onclick=home;return;}
+  h+='<button class="btn" id="nxt">आगे · Next →</button></div>';$('app').innerHTML=h;window.scrollTo(0,0);
+  var gone=false,next=function(){if(gone)return;gone=true;call('pState',TOKEN).then(function(s){STATE=s;var p=s.open.filter(function(a){return s.done.indexOf(a)<0&&a!==aid;});if(p.length)openActivity(p[0]);else{renderHome();startPoll();}}).catch(home);};
+  $('nxt').onclick=next;if(!hold)setTimeout(next,1400);}
 if(TOKEN)home();else renderLogin();
 </script></body></html>
